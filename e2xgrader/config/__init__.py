@@ -1,11 +1,3 @@
-from nbgrader.server_extensions.formgrader.handlers import (
-    template_path as nbgrader_template_path,
-)
-
-from e2xgrader.server_extensions.apps.formgrader.handlers import (
-    template_path as e2x_template_path,
-)
-
 from ..exporters import E2xExporter
 
 preprocessors = dict(
@@ -42,10 +34,6 @@ def configure_feedback(config):
         preprocessors["CSSPreprocessor"],
     ]
     config.GenerateFeedback.exporter_class = E2xExporter
-    config.HTMLExporter.extra_template_basedirs = [
-        e2x_template_path,
-        nbgrader_template_path,
-    ]
 
 
 def configure_base(config):
