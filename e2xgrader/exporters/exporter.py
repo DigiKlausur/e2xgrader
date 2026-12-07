@@ -4,7 +4,7 @@ import os
 import os.path
 
 from bs4 import BeautifulSoup
-from jinja2.filters import pass_context
+from jinja2.utils import pass_context
 from nbconvert.exporters import HTMLExporter
 from nbgrader.server_extensions.formgrader import handlers as nbgrader_handlers
 from traitlets import Unicode, default
