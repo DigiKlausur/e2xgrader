@@ -74,7 +74,7 @@ class E2xExporter(HTMLExporter):
                     check["style"] = "color:red"
                 div.append(check)
             form.append(div)
-        soup.ul.replaceWith(form)
+        soup.ul.replace_with(form)
         return soup.prettify().replace("\n", "")
 
     def default_filters(self):
