@@ -35,9 +35,11 @@ class SubmissionExporter(E2xExporter):
         help="The message to display in the hashcode cell before the hashcode.",
     ).tag(config=True)
 
-    def __init__(self, **kwargs):
-        super().__init__(**kwargs)
-        self.template_name = "form"
+    @default("template_name")
+    def _default_template_name(self):
+        # A default (not an assignment in __init__) so nbconvert already uses
+        # "form" when it computes template_paths during super().__init__
+        return "form"
 
     @default("extra_template_paths")
     def _default_extra_template_paths(self):
